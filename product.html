@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Cake</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #fff0f5;
+        }
+
+        .box {
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            background-color: pink;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1 id="cakeName"></h1>
+
+    <button onclick="addToCart()">Add to Cart 🛒</button>
+    <br>
+    <button onclick="buyNow()">Buy Now 💬</button>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const cake = params.get("cake");
+
+    document.getElementById("cakeName").innerText = cake;
+
+    function addToCart() {
+        alert(cake + " added to cart!");
+    }
+
+    function buyNow() {
+        const phone = "918660332133";
+        const message = "Hi, I want to order " + cake;
+        const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+        window.location.href = url;
+    }
+</script>
+
+</body>
+</html>
